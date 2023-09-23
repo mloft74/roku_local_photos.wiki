@@ -1,15 +1,19 @@
 ```mermaid
 flowchart TD
   startCurrTaskInit[StartCurrentImageTaskForInit]-.->listenStartCurrTaskInit[ListenForCurrentImageDoneForInit]
-  listenStartCurrTaskInit-->updateCurrPosterInit([Update current poster])
+  listenStartCurrTaskInit-->initCheck{IsTaskInvalid}
+  initCheck-->|Yes|showTelnet[ShowTelnetMessage]
+  initCheck-->|No|updateCurrPosterInit([Update current poster])
   updateCurrPosterInit-.->|Image loads|fadeInit[FadeInForInit]
-  fadeInit-->startSwap[StartSwapAnimation]
-  startSwap-->|Start swapping animation|animation[m.animation]
+  fadeInit-->startFade[StartFadeAnimation]
+  startFade-->|Start fading animation|animation[m.animation]
   animation-.->listenAnimation[ListenForSwapAnimationDone]
   listenAnimation-->startCurrTask[StartCurrentImageTask]
   listenAnimation-->|Start timer|timer[m.timer]
   timer-.->swap[SwapPosters]
-  swap-->startSwap
+  swap-->startFade
   startCurrTask-.->listenStartCurrTask[ListenForCurrentImageDone]
-  listenStartCurrTask-->updateNextPoster([Update next poster])
+  listenStartCurrTask-->check{IsTaskInvalid}
+  check-->|Yes|showTelnet
+  check-->|No|updateNextPoster([Update next poster])
 ```
