@@ -7,7 +7,7 @@ flowchart TD
   updateCurrPosterInit-.->|Image loads|fadeInit[FadeInForInit]
   fadeInit-->startFade[StartFadeAnimation]
   startFade-->|Start fading animation|animation[m.animation]
-  animation-.->listenAnimation[ListenForSwapAnimationDone]
+  animation-.->listenAnimation[ListenForFadeAnimationDone]
   listenAnimation-->startCurrTask[StartCurrentImageTask]
   listenAnimation-->|Start timer|timer[m.timer]
   timer-.->swap[SwapPosters]
