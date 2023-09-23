@@ -2,7 +2,7 @@
 flowchart TD
   startCurrTaskInit[StartCurrentImageTaskForInit]-.->listenStartCurrTaskInit[ListenForCurrentImageDoneForInit]
   listenStartCurrTaskInit-->updateCurrPosterInit([Update current poster])
-  updateCurrPosterInit-.->fadeInit[FadeInForInit]
+  updateCurrPosterInit-.->|Image loads|fadeInit[FadeInForInit]
   fadeInit-->startSwap[StartSwapAnimation]
   startSwap-->|Start swapping animation|animation[m.animation]
   animation-.->listenAnimation[ListenForSwapAnimationDone]
